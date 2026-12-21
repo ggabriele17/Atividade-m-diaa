@@ -1,0 +1,86 @@
+<div class="container py-4">
+    <h1 class="text-center mb-4">Calcula a média de uma disciplina</h1>
+  
+    <div class="row">
+      <div class="col-6 offset-3">
+        <form [formGroup]="formMedia" class="card-box">
+          <div class="mb-3">
+            <label for="b1" class="form-label">Bim 1</label>
+            <input id="b1" class="form-control" type="number" min="0" max="100" formControlName="bim1" />
+          </div>
+  
+          <div class="mb-3">
+            <label for="b2" class="form-label">Bim 2</label>
+            <input id="b2" class="form-control" type="number" min="0" max="100" formControlName="bim2" />
+          </div>
+  
+          <div class="mb-3">
+            <label for="b3" class="form-label">Bim 3</label>
+            <input id="b3" class="form-control" type="number" min="0" max="100" formControlName="bim3" />
+          </div>
+  
+          <div class="mb-3">
+            <label for="b4" class="form-label">Bim 4</label>
+            <input id="b4" class="form-control" type="number" min="0" max="100" formControlName="bim4" />
+          </div>
+  
+          <div class="mb-2">
+            <input
+              type="button"
+              class="btn btn-primary d-block mx-auto"
+              value="Calcular"
+              [disabled]="formMedia.invalid"
+              (click)="calcularMediaParcial()"
+            />
+          </div>
+        </form>
+  
+        @if (mediaParcial !== undefined) {
+          <div class="resultado mt-4">
+            @if (mediaParcial >= 60) {
+              <p class="alert alert-success">Aprovado(a) com média parcial {{ mediaParcial }}</p>
+            } @else if (mediaParcial >= 10) {
+              <p class="alert alert-warning">
+                Média parcial: {{ mediaParcial }}. Informe a nota da avaliação final:
+              </p>
+  
+              <form [formGroup]="formFinal" class="card-box mt-3">
+                <div class="mb-3">
+                  <label for="notaAvFinal" class="form-label">Nota da avaliação final</label>
+                  <input
+                    id="notaAvFinal"
+                    class="form-control"
+                    type="number"
+                    min="0"
+                    max="100"
+                    formControlName="notaAvFinal"
+                  />
+                </div>
+  
+                <button
+                  type="button"
+                  class="btn btn-success d-block mx-auto"
+                  [disabled]="formFinal.invalid"
+                  (click)="calcularMediaFinal()"
+                >
+                  Calcular média final
+                </button>
+              </form>
+            } @else {
+              <p class="alert alert-danger">Reprovado(a) com média parcial {{ mediaParcial }}</p>
+            }
+  
+            @if (mediaFinal !== undefined && situacaoFinal) {
+              <div
+                class="alert mt-3"
+                [class.alert-success]="situacaoFinal === 'Aprovado'"
+                [class.alert-danger]="situacaoFinal === 'Reprovado'"
+              >
+                <strong>Média final:</strong> {{ mediaFinal }} — <strong>Situação:</strong> {{ situacaoFinal }}
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
